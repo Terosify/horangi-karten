@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Horangi Karten</title>
+<meta name="description" content="Koreanische Vokabeln mit Bildkarten üben: sprechen, umdrehen, wiederholen. Läuft ganz auf dem Gerät.">
+<meta name="theme-color" content="#ffc9ae" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1840" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/symbol-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/symbol-192.png">
+<link rel="preload" href="fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="seite" tabindex="-1"><p class="warte">Karten werden gemischt …</p></main>
+<nav id="leiste" aria-label="Bereiche" hidden></nav>
+<div id="meldung" role="status" aria-live="polite"></div>
+<dialog id="blatt"></dialog>
+<noscript>Diese App braucht JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

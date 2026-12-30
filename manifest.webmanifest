@@ -1,0 +1,24 @@
+{
+  "id": "/horangi-karten/",
+  "name": "Horangi Karten",
+  "short_name": "Horangi",
+  "description": "Koreanische Vokabeln mit Bildkarten üben: sprechen, umdrehen, wiederholen.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffc9ae",
+  "categories": ["education"],
+  "icons": [
+    { "src": "img/symbol-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/symbol-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/symbol-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Üben", "url": "./#ueben", "icons": [{ "src": "img/symbol-192.png", "sizes": "192x192" }] },
+    { "name": "Hören", "url": "./#hoeren", "icons": [{ "src": "img/symbol-192.png", "sizes": "192x192" }] },
+    { "name": "Vokabeln hinzufügen", "url": "./#neu", "icons": [{ "src": "img/symbol-192.png", "sizes": "192x192" }] }
+  ]
+}

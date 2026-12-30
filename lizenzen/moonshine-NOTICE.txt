@@ -1,0 +1,11 @@
+Notice
+
+This Moonshine AI Model is licensed under the Moonshine AI Community License, Copyright © Moonshine AI Ltd. All Rights Reserved
+
+Powered by Moonshine AI
+
+Diese App enthält das Modell "Moonshine tiny-ko" zur koreanischen Spracherkennung:
+  modelle/encoder_model.ort
+  modelle/decoder_model_merged.ort
+  modelle/tokens.txt
+Die Modelldateien wurden nicht verändert. Der vollständige Lizenztext steht in moonshine-LICENSE.txt.
