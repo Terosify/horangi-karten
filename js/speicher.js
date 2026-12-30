@@ -62,18 +62,18 @@ export function pruefen(x) {
     if (!e || typeof e !== 'object') continue;
     const n = { s: Math.min(6, zahl(e.s)), d: zahl(e.d), r: zahl(e.r), f: zahl(e.f), z: zahl(e.z) };
     if (e.x) n.x = zahl(e.x); if (e.g) n.g = zahl(e.g); if (e.p) n.p = 1;
-    s[feld][text(id, 120)] = n;
+    s[feld][text(id, 160)] = n;
   }
   for (const [t, d] of Object.entries(x.tage ?? {})) {
-    if (/^\d+$/.test(t) && d) s.tage[t] = { n: zahl(d.n), r: zahl(d.r), f: zahl(d.f), ...(Array.isArray(d.e) ? { e: d.e.map((i) => text(i, 120)) } : {}), ...(d.m ? { m: zahl(d.m) } : {}) };
+    if (/^\d+$/.test(t) && d) s.tage[t] = { n: zahl(d.n), r: zahl(d.r), f: zahl(d.f), ...(Array.isArray(d.e) ? { e: d.e.map((i) => text(i, 160)) } : {}), ...(d.m ? { m: zahl(d.m) } : {}) };
   }
   for (const w of Array.isArray(x.eigene) ? x.eigene : []) {
     if (!w?.id || !w.ko || !w.de) continue;
-    s.eigene.push({ id: text(w.id, 120), t: 'eigene', eigen: 1, de: text(w.de), ko: text(w.ko, 40), ...(w.g ? { g: text(w.g, 40) } : {}), ...(w.s ? { s: text(w.s, 40) } : {}), ...(Array.isArray(w.a) ? { a: w.a.slice(0, 12).map((x) => text(x, 40)) } : {}),
+    s.eigene.push({ id: text(w.id, 160), t: 'eigene', eigen: 1, de: text(w.de, 120), ko: text(w.ko, 60), ...(w.g ? { g: text(w.g, 60) } : {}), ...(w.s ? { s: text(w.s, 60) } : {}), ...(Array.isArray(w.a) ? { a: w.a.slice(0, 12).map((x) => text(x, 40)) } : {}),
       ...(w.p ? { p: text(w.p, 60).replace(/[^a-z0-9-]/g, '') } : {}), ...(BILD.test(w.bild ?? '') ? { bild: w.bild } : {}) });
   }
   if (x.app !== 'horangi') throw new Error('Diese Sicherung gehört zu einer anderen App.');
-  s.check = { z: Math.min(3, zahl(x.check?.z)), nein: Array.isArray(x.check?.nein) ? x.check.nein.slice(-4000).map((i) => text(i, 120)) : [] };
+  s.check = { z: Math.min(3, zahl(x.check?.z)), nein: Array.isArray(x.check?.nein) ? x.check.nein.slice(-4000).map((i) => text(i, 160)) : [] };
   const w = x.wahl ?? {};
   for (const k of Object.keys(VORGABE)) if (typeof w[k] === typeof VORGABE[k]) s.wahl[k] = w[k];
   s.wahl.neu = Math.min(30, zahl(s.wahl.neu, 10));

@@ -51,10 +51,10 @@ let aktiv = null, nr = 0;
 export const hoertZu = () => !!aktiv;
 
 /**
- * Hört ein Wort lang zu und vergleicht es mit `vergleich` = {ziel, gegner}. Rückgabe: Werte der Erkennung, oder null nach Abbruch.
+ * Hört ein Wort oder einen Satz lang zu und vergleicht es mit `vergleich` = {ziel, gegner}. Rückgabe: Werte der Erkennung, oder null nach Abbruch.
  * `pegel(0..1)` und `denkt()` melden zwischendurch.
  */
-export async function hoeren({ vergleich, pegel, denkt, bereit, dauer = 7000 } = {}) {
+export async function hoeren({ vergleich, pegel, denkt, bereit, dauer = vergleich?.satz ? 14000 : 7000 } = {}) {
   abbrechen(); still();
   const id = ++nr; let strom, ctx, uhr, fertig;
   const ende = new Promise((ja) => { fertig = ja; });

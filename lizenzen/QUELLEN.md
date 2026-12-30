@@ -8,6 +8,8 @@ Powered by Moonshine AI
 | `modelle/silero_vad.int8.onnx` | [Silero VAD](https://github.com/snakers4/silero-vad), Erkennung von Sprechpausen | MIT, siehe `silero-vad-LICENSE.txt` |
 | `vendor/ort/` | [ONNX Runtime](https://github.com/microsoft/onnxruntime) Web 1.31.1 von Microsoft | MIT, siehe `onnxruntime-LICENSE.txt` |
 | `vendor/tesseract/` | tesseract.js 6.0.1, tesseract.js-core 6.0.0, Sprachdaten `kor` und `deu` | Apache 2.0, siehe dort |
+| `vendor/bergamot/` | [bergamot-translator](https://github.com/browsermt/bergamot-translator) 0.4.9, unverändert | MPL 2.0, siehe `vendor/bergamot/LICENSE` |
+| `modelle/uebersetzer-*` | Übersetzungsmodelle Koreanisch–Englisch und Englisch–Deutsch (base-memory) von [Firefox Translations](https://github.com/mozilla/translations), Mozilla, unverändert | MPL 2.0, siehe `vendor/bergamot/LICENSE` |
 | `stimme/` | künstlich erzeugte Aufnahmen, vorab erstellt mit [Supertonic 2](https://github.com/supertone-inc/supertonic) von Supertone; das Modell selbst ist nicht enthalten | Modell unter OpenRAIL-M, Programm unter MIT |
 | Auswahl der Wörter in `data/woerter.json` | Wortliste für Koreanischlernende des Nationalen Instituts für koreanische Sprache (국립국어원) und die Wortliste zu TOPIK I | KOGL Typ 1 (Namensnennung) |
 | Reihenfolge der Wörter in `data/woerter.json` | Häufigkeiten aus [wordfreq](https://github.com/rspeer/wordfreq) von Robyn Speer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

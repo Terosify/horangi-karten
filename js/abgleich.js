@@ -22,6 +22,8 @@ const sprechbar = (w) => alleFormen(w).filter((f) => !f.includes('/')).slice(0, 
 const klaenge = (w) => (w._k ??= [...sprechbar(w).map(klangVon), ...(w.s ? [laute(w.s)] : [])]);
 const gleich = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
+/** Ganze Sätze brauchen beim Sprechen mehr Luft und beim Prüfen etwas Nachsicht. */
+const istSatz = (w) => /\s/.test(w.ko) && !w.ko.includes('/') && glatt(w.ko).length > 5;
 /** Womit die Erkennung vergleichen soll: die gültigen Formen und die Wörter, die am ähnlichsten klingen. */
 export function vergleich(w, alle, anzahl = 20) {
   const ziel = sprechbar(w), z = klaenge(w), l = [], da = new Set(ziel.map(glatt));
@@ -35,7 +37,7 @@ export function vergleich(w, alle, anzahl = 20) {
     }
   }
   l.sort((a, b) => a[0] - b[0]);
-  return { ziel, gegner: l.slice(0, anzahl).map((x) => x[1]) };
+  return { ziel, gegner: l.slice(0, anzahl).map((x) => x[1]), satz: istSatz(w) };
 }
 
 /** „네. 네. 네.“ zählt wie „네“, „어 사과요“ wie „사과“. */
@@ -62,7 +64,7 @@ export function pruefeSprache(r, w, v, vor) {
   const nah = Math.min(1, ...vs.filter(hatKoreanisch).flatMap((x) => z.map((y) => abstand(klangVon(x), y))));
   const text = d < 0 && gegner > frei - 4 ? v.gegner[alle.indexOf(gegner)] : r.text;
   const mehr = { d, tief, nah, text };
-  if ((d >= -2 * n && tief > -12 * n) || (nah <= 0.2 && d >= -3 * n)) return { ok: true, ...mehr };
+  if ((d >= -2 * n && tief > -12 * n) || (nah <= 0.2 && d >= -3 * n) || (v.satz && nah <= 0.3 && d >= -5 * n)) return { ok: true, ...mehr };
   if (!vor && ((d >= -5 && tief > -16) || nah <= 0.34)) return { ok: false, unklar: true, vor: { ziel: r.ziel, gegner: r.gegner, frei: r.frei }, ...mehr };
   return { ok: false, ...mehr };
 }

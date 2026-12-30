@@ -66,7 +66,7 @@ body.uebt #leiste{display:none}body.uebt main{padding-bottom:0}
 .marke{position:absolute;top:16px;left:16px;padding:4px 12px;border-radius:99px;background:light-dark(#fff0c2,#4a3a10);color:var(--go);font-size:14px;font-weight:900}
 .ko{font-size:var(--g,64px);line-height:1.25;overflow-wrap:anywhere;word-break:keep-all}
 .lesung{font-size:20px;color:var(--sub)}.lesung [lang=ko]{font-size:24px;color:var(--ink)}.laut{font-size:24px;color:var(--blt)}
-.hinten .bild{flex-basis:92px;width:92px}
+.hinten .bild{flex-basis:92px;width:92px}.hinten>span:not(.bild){max-width:100%;overflow-wrap:anywhere}.hinten.lang{gap:7px;padding-block:14px}.hinten.lang .bild{flex-basis:60px;width:60px}.hinten.lang>.lesung,.hinten.lang>.laut{font-size:16px;line-height:1.35}
 .hoer{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border:2px solid var(--li);border-bottom-width:4px;border-radius:16px;background:none;color:var(--blt);font-weight:800}
 .karte.gut .hinten{border-color:var(--gr);animation:gut 1.1s ease-out both}.karte.schlecht .hinten{border-color:var(--ro);animation:schlecht 1.1s ease-out both}
 @keyframes gut{0%{box-shadow:0 0 0 0 #58cc02}35%{box-shadow:0 0 0 12px #58cc02aa,0 0 70px 26px #58cc02cc}100%{box-shadow:0 0 0 5px #58cc0255,0 0 42px 8px #58cc0288}}
@@ -108,6 +108,7 @@ label.feld{display:grid;gap:5px;font-size:15px;font-weight:800;color:var(--sub)}
 .schnitt{position:relative;touch-action:none;user-select:none;border-radius:16px;overflow:hidden;background:#000}.schnitt canvas{display:block;width:100%}
 .rahmen{position:absolute;border:3px solid #fff;box-shadow:0 0 0 2000px #0009;cursor:move}.rahmen i{position:absolute;width:44px;height:44px;margin:-22px}.rahmen i::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bl);border:3px solid #fff}
 .fund{display:grid;grid-template-columns:44px 52px minmax(0,1fr) 48px;gap:10px;align-items:center;border-bottom:2px solid var(--li);padding:10px 0}.fund.pruefe{background:light-dark(#fff6dc,#3a3015);margin:0 -10px;padding-inline:10px;border-radius:12px}
+.ueber{display:grid;gap:12px;padding:16px;margin-bottom:8px;border:2px solid var(--li);border-radius:18px}.ueber h2{margin:0}.ueber p{margin:0}
 .fund input[type=checkbox]{width:30px;height:30px;accent-color:var(--gr);margin:7px}.fund .b{width:48px;height:48px;padding:0;border:0;background:none}.fund .b svg,.fund .b img{width:100%;height:100%;border-radius:10px;object-fit:cover;display:block}
 .fund b{font-size:21px;line-height:1.25;overflow-wrap:anywhere}.fund span{display:block;color:var(--sub);font-size:15px}.fund em{font-style:normal;color:var(--go);font-size:14px;font-weight:800;display:block}
 .leerbild{display:grid;place-items:center;width:100%;height:100%;border-radius:12px;border:2px dashed var(--li);color:var(--sub)}
@@ -119,7 +120,7 @@ dialog::backdrop{background:#0009}dialog>*+*{margin-top:14px}@media(min-width:62
 .gross{display:grid;justify-items:center;text-align:center;gap:4px}.gross .bild{width:130px;height:130px;flex:none}.gross .ko{--g:46px}
 #meldung{position:fixed;z-index:9;inset:auto 0 calc(96px + env(safe-area-inset-bottom));display:grid;justify-items:center;padding:0 16px;pointer-events:none}
 body.uebt #meldung{inset:calc(66px + env(safe-area-inset-top)) 0 auto}
-#meldung>div{pointer-events:auto;max-width:520px;display:flex;gap:12px;align-items:center;padding:13px 18px;border-radius:16px;background:light-dark(#332f3d,#f3f0fa);color:light-dark(#fff,#191629);font-size:16px}#meldung button{border:0;background:none;color:light-dark(#ffb869,#53309a);font-weight:900;min-height:44px;padding:0 6px}
+#meldung>div{pointer-events:auto;max-width:520px;display:flex;gap:12px;align-items:center;padding:13px 18px;border-radius:16px;background:light-dark(#332f3d,#f3f0fa);color:light-dark(#fff,#191629);font-size:16px}#meldung button{flex:none;border:0;background:none;color:light-dark(#ffb869,#53309a);font-weight:900;min-height:44px;padding:0 6px}
 .ende{display:grid;justify-items:center;text-align:center;gap:16px;padding:calc(48px + env(safe-area-inset-top)) 0 28px}.ende .tiger{width:min(54vw,220px);height:auto;animation:huepf .7s cubic-bezier(.3,1.6,.5,1) both}.ende .stapel{width:100%}
 @keyframes huepf{0%{transform:translateY(50px) rotate(-14deg)}60%{transform:rotate(7deg)}100%{transform:none}}
 details{border-top:2px solid var(--li);padding:14px 0}summary{font-weight:800;min-height:32px;cursor:pointer}details p,details li{font-size:16px;margin-top:8px}details ul{padding-left:20px;margin:0}

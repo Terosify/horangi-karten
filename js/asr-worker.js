@@ -44,7 +44,7 @@ async function auswerten(id) {
 }
 async function tun({ typ, id, ton, vergleich }) {
   if (typ === 'laden') { await laden(); postMessage({ typ: 'bereit' }); }
-  else if (typ === 'start') { ohr.neu(); lauf = id; frage = vergleich; laeuft = true; }
+  else if (typ === 'start') { ohr.neu(vergleich?.satz); lauf = id; frage = vergleich; laeuft = true; }
   else if (typ === 'ton' && laeuft && id === lauf) { if (await ohr.dazu(ton)) await auswerten(id); }
   else if (typ === 'ende') await auswerten(id);
   else if (typ === 'weg') laeuft = false;

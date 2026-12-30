@@ -90,7 +90,7 @@ export class Kern {
 export class Lauscher {
   constructor(ort, sitzung, ruhe = 0.55) { Object.assign(this, { ort, sitzung, ruhe: Math.round(ruhe * 16000) }); this.neu(); }
   static async laden(ort, datei) { return new Lauscher(ort, await ort.InferenceSession.create(datei, { executionProviders: ['wasm'] })); }
-  neu() { this.ton = []; this.n = 0; this.fertig = 0; this.von = -1; this.bis = -1; this.rest = new Float32Array(0); this.h = new Float32Array(128); this.c = new Float32Array(128); }
+  neu(satz = false) { this.satz = satz; this.ton = []; this.n = 0; this.fertig = 0; this.von = -1; this.bis = -1; this.rest = new Float32Array(0); this.h = new Float32Array(128); this.c = new Float32Array(128); }
   /** Nimmt Ton an; wahr, sobald nach dem Sprechen genug Ruhe war. */
   async dazu(x) {
     this.ton.push(x); this.n += x.length;
@@ -103,13 +103,13 @@ export class Lauscher {
       if (w > 0.45) { if (this.von < 0) this.von = this.fertig - 512; this.bis = this.fertig; }
     }
     this.rest = p.slice(i);
-    return this.von >= 0 && this.fertig - this.bis >= this.ruhe;
+    return this.von >= 0 && this.fertig - this.bis >= this.ruhe * (this.satz ? 1.9 : 1);      // in Sätzen darf man kurz Luft holen
   }
   /** Das Gesprochene mit etwas Luft davor und danach, oder null. */
   wort() {
     if (this.von < 0) return null;
     const g = new Float32Array(this.n); let i = 0; for (const x of this.ton) { g.set(x, i); i += x.length; }
-    const w = g.slice(Math.max(0, this.von - 4800), Math.min(this.n, this.bis + 4800));
+    const w = g.slice(Math.max(0, this.von - (this.satz ? 9600 : 4800)), Math.min(this.n, this.bis + 4800));
     let m = 0; for (const v of w) m = Math.max(m, Math.abs(v)); const f = m > 0.01 ? Math.min(12, 0.4 / m) : 1; for (let j = 0; j < w.length; j++) w[j] *= f;
     return w;
   }
