@@ -18,7 +18,8 @@ Koreanische Vokabeln auf dem Niveau TOPIK I mit Karteikarten üben: Bild und deu
 Eine statische Seite ohne Bauschritt: `index.html`, `stil.css` und die Module in `js/`. Zum Ausprobieren reicht ein beliebiger lokaler Webserver.
 
 - Bei jeder Änderung `VERSION` in `sw.js` erhöhen, sonst bekommen installierte Apps sie nicht.
-- Ändern sich `data/bilder-alle.json`, `data/woerterbuch.tsv`, `stimme/worte.bin` oder Dateien in `vendor/`, dort auch den Namen `horangi-teile-…` erhöhen. `stimme/liste.json` und `stimme/worte.bin` gehören immer zusammen.
+- Ändern sich `data/bilder-alle.json`, `data/woerterbuch.tsv` oder Dateien in `vendor/`, dort auch den Namen `horangi-teile-…` erhöhen.
+- Neue Aufnahmen bekommen einen neuen Dateinamen (`stimme/worte-3.bin` …), der in `js/sprache.js` steht. So bleibt der Rest des Speichers erhalten. `stimme/liste.json` und die Aufnahmen gehören immer zusammen.
 - Ändern sich die Dateien `modelle/uebersetzer-…`, die Prüfsummen in `js/uebersetzer-worker.js` und den Namen `horangi-teile-…` anpassen.
 - Ändern sich andere Dateien in `modelle/`, die Prüfsummen und den Namen `horangi-modelle-…` in `js/asr-worker.js` anpassen.
 - Die Reihenfolge in `data/woerter.json` ist der Lernplan. Die Kennung `id` eines Wortes nie ändern, daran hängt der Lernstand. Neue Stufen hinten anhängen.

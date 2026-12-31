@@ -1,5 +1,5 @@
 // Hält die App offline bereit. Bei jeder Änderung an der App VERSION erhöhen.
-const VERSION = '2';
+const VERSION = '3';
 const HUELLE = 'horangi-huelle-' + VERSION, TEILE = 'horangi-teile-1';
 const DATEIEN = ['./', 'index.html', 'stil.css', 'manifest.webmanifest',
   'js/app.js', 'js/abgleich.js', 'js/lernen.js', 'js/speicher.js', 'js/sprache.js', 'js/lesen.js', 'js/satz.js', 'js/silben.js', 'js/uebersetzer.js', 'js/uebersetzer-worker.js', 'js/bilder.js', 'js/mikro-worklet.js', 'js/asr-worker.js', 'js/hoerkern.js', 'js/laut.js',

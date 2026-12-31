@@ -3,7 +3,7 @@ import { alleFormen, glatt, hatKoreanisch, nurKoreanisch, nurLesen, pruefeDeutsc
 import { aussprache, foermlich, hoeflich, klangGleich } from './laut.js';
 import * as L from './lernen.js';
 import { S, auffrischen, ersetzen, heuteTag, laden, leer, pruefen, sichern } from './speicher.js';
-import { abbrechen, fertigGesprochen, handyStimme, hoeren, mitAufnahme, hoertZu, klang, mund, ohr, still, tonFreigeben, vorlesen } from './sprache.js';
+import { abbrechen, fertigGesprochen, handyStimme, hoeren, mitAufnahme, hoertZu, klang, mund, ohr, still, STIMMDATEI, tonFreigeben, vorlesen } from './sprache.js';
 import { MB as UEB_MB, geladen, uebersetze } from './uebersetzer.js';
 import { SY, landschaft, tigerBild } from './bilder.js';
 
@@ -47,8 +47,15 @@ let ohrDa = false, mundDa = false;
 async function modelleDa() {
   try {
     ohrDa = (await (await caches.open('horangi-modelle-1')).keys()).length >= 5;
-    mundDa = !!(await caches.match(new URL('stimme/worte.bin', document.baseURI).href));
+    mundDa = !!(await caches.match(new URL(STIMMDATEI, document.baseURI).href));
   } catch { /* ohne Zwischenspeicher wird bei Bedarf geladen */ }
+}
+/** Lagen nach einem Update noch alte Aufnahmen auf dem Handy, kommen gleich die neuen an ihre Stelle. */
+async function stimmeTauschen() {
+  const c = await caches.open('horangi-teile-1'), alt = (await c.keys()).filter((r) => r.url.includes('/stimme/worte') && !r.url.endsWith(STIMMDATEI));
+  if (!alt.length) return;
+  if (!mundDa) { await mund.laden(); mundDa = true; }
+  for (const r of alt) await c.delete(r);
 }
 const kannHoeren = () => !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode && window.WebAssembly);
 const MB = () => (brauchtMund() ? '92' : '87');
@@ -670,5 +677,5 @@ try {
   const [d, b] = await Promise.all([holen('data/woerter.json'), holen('data/bilder.json'), modelleDa(), mund.liste().then((l) => { AUFNAHMEN = l.worte; }).catch(() => {}), laden().catch((e) => { console.error(e); melde('Dein Lernstand ist in diesem Fenster nicht erreichbar, zum Beispiel im privaten Modus.', null, null, 0); })]);
   GRUND = d.woerter; THEMEN = d.themen; BILDER = b; sammeln();
   if (S.eigene.some((w) => w.p && !BILDER[w.p])) await alleBilder().catch(() => {});
-  zeigen(); bereitschaft().catch(console.error);
+  zeigen(); bereitschaft().catch(console.error); stimmeTauschen().catch(console.error);
 } catch (e) { console.error(e); seite.innerHTML = '<p class="warte">Die App konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.</p>'; }

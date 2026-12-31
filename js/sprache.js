@@ -28,7 +28,8 @@ class Teil {
 }
 export const ohr = new Teil('./asr-worker.js');
 
-/** Die eingebaute Stimme: fertige Aufnahmen aller Wörter in einer Datei. */
+/** Die eingebaute Stimme: fertige Aufnahmen aller Wörter in einer Datei. Neue Aufnahmen brauchen einen neuen Namen. */
+export const STIMMDATEI = 'stimme/worte-2.bin';
 export const mund = {
   zustand: 'fehlt', anteil: 0, hoerer: new Set(), plan: null, daten: null,
   melden() { for (const f of this.hoerer) f(this); },
@@ -37,7 +38,7 @@ export const mund = {
   laden() {
     return (this.warten ??= (async () => {
       this.zustand = 'laedt'; this.anteil = 0; this.melden();
-      const { groesse } = await this.liste(), r = await fetch(new URL('../stimme/worte.bin', import.meta.url)); if (!r.ok) throw new Error(`Stimme: ${r.status}`);
+      const { groesse } = await this.liste(), r = await fetch(new URL('../' + STIMMDATEI, import.meta.url)); if (!r.ok) throw new Error(`Stimme: ${r.status}`);
       const aus = new Uint8Array(groesse), l = r.body.getReader(); let n = 0;
       for (;;) { const { done, value } = await l.read(); if (done) break; aus.set(value, n); n += value.length; this.anteil = n / groesse; this.melden(); }
       if (n !== groesse) throw new Error('Die Stimme ist unvollständig.');
